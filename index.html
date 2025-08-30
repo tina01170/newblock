@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">  
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <title>漫遊天地 Blog</title>
+    <style>
+      * {
+          margin: 0;
+          padding:0;
+          list-style: none;
+          box-sizing: border-box;
+      }
+
+      body {
+          word-break: break-word;
+      }
+
+      .header {
+        background-color:#003060;
+      }
+
+      .theme-wrapper {
+        max-width: 1300px;
+        margin:0 auto;
+        padding: 0 20px;
+        position: relative;
+      }
+
+      .top-header {
+        display: flex;
+        justify-content: space-between;
+        padding:20px 0;
+      }
+
+      .site-logo {
+        display: block;
+        color:#fff;
+        font-size: 28px;
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+      }
+
+      .nav-menu li a {
+        color:#fff;
+        text-decoration: none;
+        line-height: 1.7;
+        margin-left:25px;
+        font-size: 20px;
+      }
+
+      .menu-btn {
+        color:#fff;
+        font-size: 20px;
+        padding: 5px 0;
+        cursor: pointer;
+      }
+
+       /*sidebar*/
+
+       .sidebar {
+        background:#fcfcfc;
+        width:250px;
+        height: 100vh;
+        box-sizing: border-box;
+        position: fixed;
+        top:0;
+        right:-100%;
+        overflow-y: auto;
+        transition: 1s ease;
+        transition-property: left;
+        z-index:99;
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+      }
+
+      .sidebar.active {
+        right:0;
+      }
+
+      .close-btn {
+        position: absolute;
+        color:#000;
+        font-size:24px;
+        cursor: pointer;
+        right:0;
+        width:30px;
+        height: 30px;
+        padding:20px;
+      }
+
+      .menu {
+        padding:50px 30px;
+      }
+
+      .menu h2 {
+        font-size: 28px;
+        padding-bottom: 20px;
+      }
+
+      .menu h3 p {
+        font-size: 22px;
+      }
+
+      /* menu sticky */
+      .sticky{
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          z-index: 9;
+      }    
+
+
+       /*banner*/
+
+      .banner {
+        position: relative;
+        
+      }
+
+      .banner img {
+        width: 100%;
+        object-fit: cover;
+        vertical-align: middle;
+      }
+
+      .banner .overlay {
+          position: absolute;
+          top:0;
+          bottom:0;
+          right:0;
+          left:0;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items:flex-end;
+          margin-right:120px; 
+      }
+
+      .overlay .text {
+          text-align: center;
+          color:#fff;
+      }
+
+      .overlay .text h2 {
+          font-size: 30px;
+          padding-bottom: 10px;
+      }
+
+      .overlay .text p {
+          font-size:18px;
+      }
+
+      /*banner end */
+
+      .section-title {
+        font-size: 28px;
+        padding:30px 0;
+      }
+
+      /* slider */
+      .slider {
+          padding-top: 50px;
+          padding-bottom: 80px;
+      }
+
+      .slider-wrapper {
+        position: relative;
+      }
+      
+
+      .slider-wrapper .carousel{
+          display: grid;
+          grid-auto-flow: column;
+          grid-auto-columns: calc((100% / 3) - 12px);
+          gap: 18px;
+          overflow-x: auto;   /*overflow:hidden*/
+          /*scroll-behavior: smooth;*/
+          position: relative;
+      }
+
+      .carousel::-webkit-scrollbar {
+          display: none;
+      }
+
+      .carousel .item {
+         
+      }
+
+      .carousel .item .img {
+          width: 300px;
+          height: 200px;
+      }
+        
+      .item .img img {
+          width: 300px;
+          height: 200px;
+          object-fit: cover;
+          vertical-align: middle;
+          
+      }
+
+      .carousel .item h2 {
+          margin:10px auto;
+          font-size: 22px;
+          text-align: center;
+      }
+        
+      .arrow {
+          cursor: pointer;
+          font-size:30px;
+          width: 36px;
+          height: 36px;
+          z-index: 2;
+          border: none;
+          position: absolute;
+          top:35%;
+          background-color:rgba(0,0,0,0.6);
+          color:#fff;
+          opacity: 0;
+      }
+
+      .arrow:hover {
+          opacity: 1;
+      }  
+      
+      #prev {
+          left:0;
+      }
+
+      #next {
+          right:0;
+      }
+
+        @media screen and (max-width: 900px) {
+          .slider-wrapper .carousel {
+            grid-auto-columns: calc((100% / 2) - 9px);
+          }
+        }
+
+        @media screen and (max-width: 600px) {
+          .slider-wrapper .carousel {
+            grid-auto-columns: 100%;
+          }
+        } 
+
+      /* slider end */  
+
+      /* foreign */
+      .foreign {
+        padding-bottom: 80px;
+      }
+    
+      .foreign h2 {
+        font-size: 24px;
+      }
+
+      .foreign .item {
+          display: flex;
+          align-items: center;/*item 裡的文字垂直置中*/
+          margin-bottom: 70px;
+          font-family: 'Noto Sans TC', sans-serif;
+      }
+
+      .foreign .item h2 {
+          font-weight: 900;
+          margin-bottom: 1em;
+      }
+
+      .foreign .item p {
+          font-weight: 300;
+          line-height: 1.6;
+      }
+
+      .foreign .item .pic {
+          width: 55%;
+          flex-shrink: 0;
+        }
+
+      .foreign .item .pic img {
+          width: 100%;
+          vertical-align: middle; /*處理圖片下方會出現的s空白*/
+      }
+
+      .foreign .item .txt {
+          width: 55%;
+         /* background-color: #fa8;*/
+          flex-shrink: 0;
+          padding:30px;
+          box-sizing: border-box;
+          position: relative;
+          z-index: 1;   
+      }
+
+      .foreign .item .txt h2 {
+          font-size: 28px;
+      }
+
+      .foreign .item .txt p {
+          font-size: 24px;
+      }
+
+      .foreign .item .txt .btn { 
+        display: block;
+        border: none;
+        background-color: #f0f0f0;
+        padding: 10px 20px;
+        font-size: 20px;
+        margin-top: 20px;
+        cursor: pointer;
+        text-decoration: none;
+        width: 120px;
+        color:#000;
+        /*display: none;*/
+      }
+      
+      .foreign .item> :first-child {
+          margin-right: -10%;
+      }
+      /*
+      .foreign .item:nth-child(1) .txt {
+          background-color: rgba(255, 192, 203, 1); /*#FFC0CB
+      }*/
+
+      .foreign .item:nth-child(2) .txt {
+          background-color: rgba(255, 192, 203, 0.8);
+      }
+
+      .foreign .item:nth-child(3) .txt {
+          background-color: rgba(254, 201, 121, .8);
+      }
+
+      .foreign .item:nth-child(4) .txt {
+          background-color: rgba(149, 219, 214, .8);
+      } 
+
+      /* foreign end*/
+
+      /* grid */
+      .grid-wrap  .grid-card{
+          display: grid;
+          grid-auto-flow: column;
+          grid-template-columns:repeat(3,1fr);
+          column-gap: 20px; 
+      }
+
+        .grid-item-1,
+        .grid-item-2,
+        .grid-item-3 {
+            position: relative;
+        }
+
+        .grid-item-1 {
+          grid-column-start: 1;
+          grid-column-end: 3;
+          grid-row-start: 1;
+          grid-row-end: 3;
+        }
+        
+        .grid {
+          display: flex;
+          flex-wrap: wrap;
+          margin: 0 -20px;
+          padding:30px 0 80px;
+        }
+
+        .grid-item-4,
+        .grid-item-5 {
+          width: 50%;
+          padding:0 20px;
+          position: relative;
+        }
+
+      .grid-item-1 img,
+      .grid-item-2 img,
+      .grid-item-3 img,
+      .grid-item-4 img,
+      .grid-item-5 img {
+        width: 100%;
+        vertical-align: middle;
+      } 
+
+      .grid-item-1 .text,
+      .grid-item-2 .text,
+      .grid-item-3 .text,
+      .grid-item-4 .text,
+      .grid-item-5 .text {
+        position:absolute;
+        top:0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 20px;
+        color:#fff;
+        
+      }  
+
+      @media screen and (max-width: 820px) {
+        .grid-item-1 .text,
+        .grid-item-2 .text,
+        .grid-item-3 .text {
+          font-size: 18px;
+        }  
+      }
+
+      @media screen and (max-width: 600px) {
+        .grid-item-1 {
+            grid-column-start: 1;
+            grid-column-end:4; 
+            grid-row-start: 1;
+            grid-row-end: 1;   
+        }
+
+        .grid-item-2 {
+           grid-column-start: 1;
+            grid-column-end:4; 
+            grid-row-start: 2;
+            grid-row-end: 2;
+        }
+
+        .grid-item-3 {
+            grid-column-start: 1;
+            grid-column-end:4; 
+            grid-row-start: 3;
+            grid-row-end: 3;
+        }
+
+        .grid-item-1,
+        .grid-item-2,
+        .grid-item-3 {
+            padding-bottom: 30px;
+        }  
+          
+        .grid-item-4,
+        .grid-item-5 {
+          width: 100%;
+          padding-bottom: 50px;
+        }
+      }
+
+      /*footer*/
+
+      .footer {
+        background-color:#003060;
+        padding:30px 0;
+      }
+
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .footer .item {
+        width: 33.3%;
+        padding-bottom: 40px;
+      }
+
+      .footer h2 {
+        padding-bottom: 30px;
+        color:#fff;
+      }
+
+      .footer .item p {
+        font-size: 18px;
+        color:#fff;
+      }
+
+      .footer ul li,
+      .footer p {
+        padding: 5px 0;
+      }
+
+      .footer ul li a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 18px;
+      }
+
+      .footer .site-logo {
+        padding-bottom: 30px;
+      }
+
+      .copyright {
+        padding: 30px 0;
+        text-align: left;
+        border-top: 1px solid #fff;
+      }
+
+      
+      .copyright p {
+        font-size: 18px;
+        color:#fff;
+      }
+
+
+      .social-links ul {
+        display: flex;
+        padding:15px 0;
+      }
+
+      .social-links li a {
+        font-family: 'Font Awesome 5 brands';
+        font-size: 30px;
+        text-decoration: none;
+        color:#fff;
+        display: block;
+        padding-right: 10px;
+      }
+
+      .social-links li a[href*='twitter.com']::before {
+        content: "\f099";
+      }
+
+      .social-links li a[href*='facebook.com']::before {
+        content: "\f09a"; 
+      }
+
+      .social-links li a[href*='instagram.com']::before {
+        content: "\f16d";
+      }
+     
+    
+      .topbutton {
+        height:36px;
+        width:36px;
+        position:fixed;
+        right:5px;
+        bottom:5px;
+        Z-index:99;
+        display:none;	
+        padding:0 4px;
+        border:1px solid #BEBEBE;
+        outline: none; 
+        cursor: pointer;
+        opacity:1;
+        transition:ease-in 0.4s;
+        color:#fff;
+        background-color:#003060;
+      }
+
+      .topbutton:hover {
+        opacity: 0.5;
+      }
+
+      @media screen and (max-width:991px){
+        .banner .overlay {
+            margin-right:50px;
+        }
+
+        .service .item,
+        .footer .item  {
+            width:50%;
+        }
+
+      }
+
+      @media screen and (max-width:820px){
+        .banner .overlay {
+            margin-right:20px;
+        }
+      }
+
+      @media screen and (max-width:767px){
+        .footer .item  {
+            width:100%;
+        }
+
+        .foreign .item .txt {
+          padding:10px 30px;
+        }
+
+        .foreign .item .txt h2 {
+          font-size:22px;
+        }
+
+        .foreign .item .txt p {
+          font-size: 18px;
+        }
+      }
+
+      @media screen and (max-width:375px){
+        .site-logo {
+          font-size: 24px;
+        }
+
+        .nav-menu li {
+          padding-top:5px;
+        }
+
+        .nav-menu li a {
+          font-size: 14px;
+          margin-left:15px;
+        }
+
+        .menu-btn {
+          font-size: 14px;
+          padding:0;
+          
+        }
+
+        .banner .overlay {
+          margin-right:20px;
+        }
+        .overlay .inner {
+          margin-right:10px;
+        }
+
+        .overlay h2 {
+          font-size:16px;
+        }
+
+        .overlay p {
+            font-size:12px;
+        }
+
+      } 
+    </style>
+    <script>
+        $(document).ready(function(){
+            $(window).scroll(function(){
+                if($(this).scrollTop() > 100){
+                    $('.header').addClass('sticky')
+                } else{
+                    $('.header').removeClass('sticky')
+                }
+            });
+        })
+    </script>
+    </head>
+  <body>
+      
+        <header class="header">
+          <div class="theme-wrapper">
+              <div class="top-header">
+                  <a class="site-logo" href="">漫遊天地</a> 
+                  <ul class="nav-menu"> 
+                      <li><a href="#">北部</a></li>
+                      <li><a href="#">中部</a></li>
+                      <li><a href="#">南部</a></li>
+                      <li><a href="#">東部</a></li>
+                  </ul>
+                  <div class="menu-btn">
+                      <!--<i class="fas fa-bars"></i>-->
+                      <i class="fas fa-shopping-cart"></i>
+                  </div>
+              </div>
+              <div class="sidebar">
+                <div class="close-btn">
+                  <i class="fas fa-times"></i>
+                </div>
+            
+                <div class="menu">
+                  <h2> sidebar </h2>
+                  <p>widget</p>
+                </div>
+              </div>
+          </div>    
+        </header>  
+        <section class="banner">
+            <img src="img/mountain-03.png" alt="banner">
+            <div class="overlay">
+              <div class="text">
+                  <h2>體驗不同的美好</h2>
+                  <p>發現未知的驚喜</p>
+              </div>
+            </div>
+        </section>  
+        <div class="theme-wrapper">
+          <section class="slider">
+            <h2 class="section-title">熱門景點</h2>
+            <div class="slider-wrapper">
+                <ul class="carousel">
+                    <li class="item">
+                      <div class="img"><img src="img/pexels-rivver-01.jpg" alt="img"></div>
+                      <h2>花蓮 | 東山河畔</h2>  
+                    </li>
+                    <li class="item">
+                      <div class="img"><img src="img/pexels-rivver-02.jpg" alt="img"></div>
+                      <h2>苗栗 | 造橋</h2> 
+                    </li>
+                    <li class="item">
+                      <div class="img"><img src="img/29-03.jpg" alt="img"></div>
+                      <h2>Lariach French</h2>
+                    </li>
+                    <li class="item">
+                      <div class="img"><img src="img/29-04.jpg" alt="img"></div>
+                      <h2>James Khosravi</h2>
+                    </li>
+                    <li class="item">
+                      <div class="img"><img src="img/29-05.jpg" alt="img"></div>
+                      <h2>Kristina Zasiadko</h2>
+                    </li>
+                    <li class="item">
+                      <div class="img"><img src="img/029-05.png" alt="img"></div>
+                      <h2>Donald Horton</h2>
+                    </li>
+                </ul>
+                <button class="arrow" id="prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="arrow" id="next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </section>
+          <section class="foreign">
+              <h2 class="section-title">國外旅遊景點</h2>
+              <article class="item">
+                  <div class="pic">
+                    <img src="img/pexels-bagus.jpg">
+                  </div>
+                  <div class="txt">
+                    <h2>日本</h2>
+                    <p>大阪</p>
+                    <p>北海道 | 輕井澤</p>
+                    <a class="btn" href="product.html">前往購物</a>
+                  </div>
+              </article>
+              <article class="item">
+                  <div class="txt">
+                    <h2>歐美</h2>
+                    <p>英國 | 大笨鐘</p>
+                    <p>法國 | 巴黎鐵塔</p>
+                    <p>美國 | 大峽谷</p>
+                    <a class="btn" href="product.html">前往購物</a>
+                  </div>
+                  <div class="pic">
+                    <img src="img/pexels-francesco.jpg">
+                  </div>
+              </article>
+              <article class="item">
+                  <div class="pic">
+                    <img src="img/pexels-flower-02.jpg">
+                  </div>
+                  <div class="txt">
+                    <h2>澳洲與紐西蘭</h2>
+                    <p>澳洲  | 歌劇院</p>
+                    <p>紐西蘭 | 浮潛</p>
+                    <a class="btn" href="product.html">前往購物</a>
+                  </div>
+              </article>
+              <!--
+              <article class="item">
+                  <div class="txt">
+                    <h2>歐美</h2>
+                    <p>英國 | 大笨鐘</p>
+                    <p>法國 | 巴黎鐵塔</p>
+                    <p>美國 | 大峽谷</p>
+                    <a class="btn" href="product.html">前往購物</a>
+                  </div>
+                  <div class="pic">
+                    <img src="img/pexels-francesco.jpg">
+                  </div>
+              </article>-->
+          </section>
+          <section class="grid-wrap">
+              <h2 class="section-title">更多玩樂靈感</h2>
+              <section class="grid-card">
+                  <article class="grid-item-1">
+                      <img src="img/pexels-01.jpg" alt="img">
+                      <div class="text">
+                          <h3>九份一日遊</h3>     
+                      </div>
+                  </article>
+                  <article class="grid-item-2">
+                      <img src="img/pexels-02.jpg" alt="img">
+                      <div class="text">
+                          <h3>日出體驗</h3>
+                      </div>  
+                  </article>
+                  <article class="grid-item-3">
+                      <img src="img/pexels-taipei101.jpg" alt="img">
+                      <div class="text">
+                          <h3>101夜景</h3>    
+                      </div>  
+                  </article>
+              </section>
+              <section class="grid">
+                  <article class="grid-item-4">
+                    <img src="img/river.png" alt="img">
+                    <div class="text">
+                        <h3>漁人碼頭</h3>    
+                    </div> 
+                  </article>
+                  <article class="grid-item-5">
+                    <img src="img/pexels-sea-01.jpg" alt="img">
+                    <div class="text">
+                        <h3>小琉球浮潛</h3>    
+                    </div> 
+                  </article>
+              </section>
+          </section>
+        </div>
+        <footer class="footer">
+          <div class="theme-wrapper">
+            <div class="wrap">
+                <div class="item about">
+                  <h2>關於我們</h2>
+                  <ul>
+                    <li><a href="#">認識我們</a></li>
+                    <li><a href="#">常見問答</a></li>
+                    <li><a href="#">使用條款</a></li>
+                  </ul>
+                </div>
+                <div class="item contact">
+                  <h2>聯繫我們</h2>
+                  <p>服務專線：0908-0898-0838</p>
+                  <p>電子郵件：service123@gmail.com</p>
+                  <p>通訊地址：新北市板橋火車站旁</p>
+                </div>
+                <div class="item blog">
+                  <a class="site-logo" href="index.html">漫遊天地</a>
+                  <p>範例中的圖片均為示意圖，不作商業用途</p>
+                  <div class="social-links">
+                    <ul>
+                        <li> <a href="http://www.facebook.com" target="_blank" rel="nofollow"  title="Facebook"></a></li>
+                        <li><a href="http://www.twitter.com" target="_blank" rel="nofollow"  title="twitter"></a></li>
+                        <li><a href="http://www.instagram.com" target="_blank" rel="nofollow"  title="instagram"></a></li>
+                    </ul>
+                  </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>2024 @copyright All Right reserve</p>
+            </div>
+          </div>       
+        </footer>
+        <button class="topbutton"><i class="fas fa-chevron-up" style="font-size:30px"></i></button>
+        <script src="js/slider.js"></script>
+  </body>
+</html>

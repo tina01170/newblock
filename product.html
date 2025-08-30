@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">  
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script src="js/sidebar.js"></script>
+    <title>漫遊天地 Blog</title>
+    <style>
+
+      * {
+          margin: 0;
+          padding:0;
+          list-style: none;
+          box-sizing: border-box;
+      }
+
+      body {
+          word-break: break-word;
+      }
+
+      .header {
+        background-color:#003060;
+      }
+
+      .theme-wrapper {
+        max-width: 1300px;
+        margin:0 auto;
+        padding: 0 20px;
+        position: relative;
+      }
+
+      .top-header {
+        display: flex;
+        justify-content: space-between;
+        padding:20px 0;
+        
+      }
+
+      .site-logo {
+        display: block;
+        color:#fff;
+        font-size: 28px;
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+      }
+
+      .nav-menu li a {
+        color:#fff;
+        text-decoration: none;
+        line-height: 1.7;
+        margin-left:25px;
+        font-size: 20px;
+      }
+
+      .menu-btn {
+        color:#fff;
+        font-size: 20px;
+        padding: 5px 0;
+        cursor: pointer;
+      }
+
+       /*sidebar*/
+
+       .sidebar {
+        background:#fcfcfc;
+        width:250px;
+        height: 100vh;
+        box-sizing: border-box;
+        position: fixed;
+        top:0;
+        right:-100%;
+        overflow-y: auto;
+        transition: 1s ease;
+        transition-property: left;
+        z-index:99;
+        box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+      }
+
+      .sidebar.active {
+        right:0;
+      }
+
+      .close-btn {
+        position: absolute;
+        color:#000;
+        font-size:24px;
+        cursor: pointer;
+        right:0;
+        width:30px;
+        height: 30px;
+        padding:20px;
+      }
+
+      .menu {
+        padding:50px 30px;
+      }
+
+      .menu h2 {
+        font-size: 28px;
+        padding-bottom: 20px;
+      }
+
+      .menu h3 p {
+        font-size: 22px;
+      }
+
+       /*footer*/
+
+       .footer {
+        background-color:#003060;
+        padding:30px 0;
+      }
+
+      .wrap {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .footer .item {
+        width: 33.3%;
+        padding-bottom: 40px;
+      }
+
+      .footer h2 {
+        padding-bottom: 30px;
+        color:#fff;
+      }
+
+      .footer .item p {
+        font-size: 18px;
+        color:#fff;
+      }
+
+      .footer ul li,
+      .footer p {
+        padding: 5px 0;
+      }
+
+      .footer ul li a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 18px;
+      }
+
+      .footer .site-logo {
+        padding-bottom: 30px;
+      }
+
+      .copyright {
+        padding: 30px 0;
+        text-align: left;
+        border-top: 1px solid #fff;
+      }
+
+      
+      .copyright p {
+        font-size: 18px;
+        color:#fff;
+      }
+
+
+      .social-links ul {
+        display: flex;
+        padding:15px 0;
+      }
+
+      .social-links li a {
+        font-family: 'Font Awesome 5 brands';
+        font-size: 30px;
+        text-decoration: none;
+        color:#fff;
+        display: block;
+        padding-right: 10px;
+      }
+
+      .social-links li a[href*='twitter.com']::before {
+        content: "\f099";
+      }
+
+      .social-links li a[href*='facebook.com']::before {
+        content: "\f09a"; 
+      }
+
+      .social-links li a[href*='instagram.com']::before {
+        content: "\f16d";
+      }
+     
+    
+      @media screen and (max-width:991px){
+        .banner .overlay {
+            margin-right:50px;
+        }
+
+        .service .item,
+        .footer .item  {
+            width:50%;
+        }
+
+      }
+
+      @media screen and (max-width:820px){
+        .banner .overlay {
+            margin-right:20px;
+        }
+      }
+
+      @media screen and (max-width:767px){
+        .footer .item  {
+            width:100%;
+        }
+
+        .foreign .item .txt {
+          padding:10px 30px;
+        }
+
+        .foreign .item .txt h2 {
+          font-size:22px;
+        }
+
+        .foreign .item .txt p {
+          font-size: 18px;
+        }
+      }
+
+      @media screen and (max-width:375px){
+        .site-logo {
+          font-size: 24px;
+        }
+
+        .nav-menu li {
+          padding-top:5px;
+        }
+
+        .nav-menu li a {
+          font-size: 14px;
+          margin-left:15px;
+        }
+
+        .menu-btn {
+          font-size: 14px;
+          padding:0;
+          
+        }
+
+        .banner .overlay {
+          margin-right:20px;
+        }
+        .overlay .inner {
+          margin-right:10px;
+        }
+
+        .overlay h2 {
+          font-size:16px;
+        }
+
+        .overlay p {
+            font-size:12px;
+        }
+
+      } 
+
+      /*slider*/
+     
+        img {
+          width: 100%;
+          /*height: 300px;*/
+          object-fit: cover;
+          vertical-align: middle;
+        }
+
+        .slide-wrap {
+          position: relative;
+          transition: 2s;
+          user-select: none;
+        }
+
+        .slide {
+          position: relative;
+          overflow: hidden;
+        }
+      
+        .slide__arraw {
+          padding: 20px;
+          position: absolute;
+          line-height: 20px;
+          font-size: 20px;
+          text-decoration: none;
+          color: white;
+          border:none;
+          background-color: transparent;
+        }
+
+        .slide__arraw:hover {
+          background: rgba(0, 0, 0, 0.7);
+          border-radius: 5px;
+          color: white;
+          cursor: pointer;
+          transition: 0.6 ease;
+        }
+
+        .slide__arraw--prev {
+          position: absolute;
+          top: 50%;
+          left: 0;
+          transform: translateY(-50%);
+        }
+
+        .slide__arraw--next {
+          position: absolute;
+          right: 0;
+          top: 50%;
+          transform: translateY(-50%);
+        }
+
+        .slide__dot {
+          padding: 5px 5px;
+          display: flex;
+          position: absolute;
+          bottom: 0px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+     
+        /*tab product*/
+
+        .container{
+          padding: 50px 0;
+          
+        }
+
+        .tab-navigation {
+          padding: 30px 20px;
+          margin: 0 -20px;
+        }
+
+        .tab-navigation li {
+          display: inline-block;
+          color:#fff;
+          background-color:#003060;
+          padding:5px 15px;
+          min-width:100px;
+          text-align: center;
+          border-radius: 5px 5px 0 0;
+          cursor: pointer;
+          transition:all 0.9s ease-in-out;
+          font-size: 28px;
+          margin-bottom: 10px;
+        }
+
+        .tab-navigation li:hover,
+        .tab-navigation li.active {
+          background-color:#fff;
+          color:#000;
+        }
+
+        .tab-container-area {
+         
+        }
+
+        .tab-container {
+          display: none;
+          margin: 0 -20px;
+        }
+
+        .product-wrap {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .tab-container .item {
+          width:33.33%;
+          padding:30px 20px;
+        }
+
+        .tab-container .item img{
+          width: 100%;
+          vertical-align: middle;
+          object-fit: cover;
+        }
+
+        .tab-container .item .text {
+          color:#000;
+        }
+
+        .tab-container .item .text h2{
+          font-size: 24px;
+          padding: 20px 0 10px;
+        }
+
+        .tab-container .item .text p {
+          font-size: 22px;
+          padding-bottom: 20px;
+        }
+
+        .tab-container .item .text .fas {
+          padding-right: 15px;
+        }
+
+        @media screen and (max-width:767px){
+          .tab-navigation li {
+            font-size: 18px;
+          }
+
+          .tab-container .item {
+            width:100%;
+            padding:auto 0;
+          }
+
+        }
+
+        .topbutton {
+          height:36px;
+          width:36px;
+          position:fixed;
+          right:5px;
+          bottom:5px;
+          Z-index:99;
+          display:none;	
+          padding:0 4px;
+          border:1px solid #BEBEBE;
+          outline: none; 
+          cursor: pointer;
+          opacity:1;
+          transition:ease-in 0.4s;
+          color:#fff;
+          background-color:#003060;
+        }
+
+        .topbutton:hover {
+          opacity: 0.5;
+        }
+
+
+    </style>
+    <script>
+      window.onload = function () {
+        let slideIndex = 1;
+
+        showSlide(slideIndex);
+
+        //上一頁
+        let prev = document.getElementById("prev");
+     
+        prev.onclick = function(){
+            showSlide((slideIndex -= 1));
+        }
+        //下一頁
+        let next = document.getElementById("next");
+        
+        next.onclick = function(){
+            showSlide((slideIndex += 1))
+        }	
+
+        function showSlide(num) {
+            let list = document.getElementsByClassName("slide");
+          
+            if (num > list.length) {
+              slideIndex = 1;
+            }
+
+            if (num < 1) {
+              slideIndex = list.length;
+            }
+            for (let i = 0; i < list.length; i++) {
+              list[i].style.display = "none";
+            }
+            
+            list[slideIndex - 1].style.display = "block";   
+        }
+ 
+        setInterval(function () {
+          showSlide();
+        }, 1000);
+      
+      };
+    </script>
+    <script>
+      $(document).ready(function(){
+
+        $('.tab-container:first').css("display",'block');
+        var $contents = $('.tab-container'); 
+
+        var currIndex = 0;    //顯示當前內容div 的下標
+
+        $('#tab-navigation>li').click(function () { // 隐式遍历 //alert('----')
+            // 隐藏当前已经显示的内容div
+            $contents[currIndex].style.display = 'none';
+            // 显示对应的内容div
+            // 得到当前点击的Li在兄弟中下标 
+            var index = $(this).index();
+            // 找到对应的内容div,并显示 
+            $contents[index].style.display = 'block';
+            // 更新下标
+            currIndex = index;
+        })
+
+
+      });  
+
+
+    </script>
+  </head>
+  <body>
+
+      <header class="header">
+        <div class="theme-wrapper">
+            <div class="top-header">
+                <a class="site-logo" href="">漫遊天地</a> 
+                <ul class="nav-menu"> 
+                    <li><a href="#">北部</a></li>
+                    <li><a href="#">中部</a></li>
+                    <li><a href="#">南部</a></li>
+                    <li><a href="#">東部</a></li>
+                </ul>
+                <div class="menu-btn">
+                    <!--<i class="fas fa-bars"></i>-->
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+            <div class="sidebar">
+              <div class="close-btn">
+                <i class="fas fa-times"></i>
+              </div>
+          
+              <div class="menu">
+                <h2> sidebar </h2>
+                <p>widget</p>
+              </div>
+            </div>
+        </div>    
+      </header>  
+      <section class="slide-wrap">
+          <article class="slide">  
+            <img src="img/mountains-276995_1920.jpg" />  
+          </article>
+          <article class="slide">  
+            <img src="img/sky.png" />
+          </article>
+          <article class="slide">   
+            <img src="img/mountains-1412683_1920.png" /> 
+          </article>
+          <article class="slide">    
+            <img src="img/sakura.png" /> 
+          </article>
+          <article class="slide">  
+            <img src="img/rough-horn-2146181_1920.jpg" />
+          </article>
+          <button class="slide__arraw slide__arraw--prev" id="prev"><i class="fas fa-chevron-left"></i></button>
+          <button class="slide__arraw slide__arraw--next" id="next"><i class="fas fa-chevron-right"></i></button>
+      </section>
+      <section class="container">
+          <div class="theme-wrapper">
+              <ul class="tab-navigation" id="tab-navigation">
+                  <li>日本</li>
+                  <li>北美洲</li>
+                  <li>歐洲</li>
+                  <li>東南亞</li>
+              </ul>
+              <div class="tab-container-area">
+                  <div class="tab-container">
+                      <ul class="product-wrap">
+                        <li class="item">
+                          <img src="img/river.png" alt="img">
+                          <div class="text">
+                              <h2>漁人碼頭</h2>    
+                              <p>2150</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>
+                          </div>  
+                        </li>
+                        <li class="item">
+                          <img src="img/pexels-02.jpg" alt="img">
+                          <div class="text">
+                              <h2>日出體驗</h2>
+                              <p>5500</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>
+                          </div>  
+                        </li>
+                        <li class="item">
+                          <img src="img/pexels-taipei101.jpg" alt="img">
+                          <div class="text">
+                              <h2>101夜景</h2> 
+                              <p>850</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                          </div>  
+                        </li> 
+                        <li class="item">
+                          <img src="img/pexels-01.jpg" alt="img">
+                          <div class="text">
+                              <h2>九份一日遊</h2>  
+                              <p>3150</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                          </div>
+                        </li>
+                      </ul>  
+                  </div>
+                  <div class="tab-container">
+                      <ul class="product-wrap">
+                        <li class="item">
+                          <img src="img/pexels-01.jpg" alt="img">
+                          <div class="text">
+                              <h2>九份一日遊</h2>  
+                              <p>3150</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                          </div>
+                        </li>
+                      </ul>  
+                  </div>
+                  <div class="tab-container">
+                      <ul class="product-wrap">
+                        <li class="item">
+                          <img src="img/pexels-02.jpg" alt="img">
+                          <div class="text">
+                              <h2>日出體驗</h2>
+                              <p>5500</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>
+                          </div>  
+                        </li>
+                        <li class="item">
+                          <img src="img/pexels-taipei101.jpg" alt="img">
+                          <div class="text">
+                              <h2>101夜景</h2> 
+                              <p>850</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                          </div>  
+                        </li> 
+                        <li class="item">
+                          <img src="img/pexels-01.jpg" alt="img">
+                          <div class="text">
+                              <h2>九份一日遊</h2>  
+                              <p>3150</p>
+                              <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                          </div>
+                        </li>
+                      </ul> 
+                  </div>
+                  <div class="tab-container">
+                    <ul class="product-wrap">
+                      <li class="item">
+                        <img src="img/pexels-taipei101.jpg" alt="img">
+                        <div class="text">
+                            <h2>101夜景</h2> 
+                            <p>850</p>
+                            <p><i class="fas fa-shopping-cart"></i>加入購物車</p>   
+                        </div>  
+                      </li>  
+                    </ul>  
+                  </div>
+              </div>
+          </div>
+      </section>
+      <footer class="footer">
+        <div class="theme-wrapper">
+          <div class="wrap">
+              <div class="item about">
+                <h2>關於我們</h2>
+                <ul>
+                  <li><a href="#">認識我們</a></li>
+                  <li><a href="#">常見問答</a></li>
+                  <li><a href="#">使用條款</a></li>
+                </ul>
+              </div>
+              <div class="item contact">
+                <h2>聯繫我們</h2>
+                <p>服務專線：0908-0898-0838</p>
+                <p>電子郵件：service123@gmail.com</p>
+                <p>通訊地址：新北市板橋火車站旁</p>
+              </div>
+              <div class="item blog">
+                <a class="site-logo" href="index.html">漫遊天地</a>
+                <p>範例中的圖片均為示意圖，不作商業用途</p>
+                <div class="social-links">
+                  <ul>
+                      <li> <a href="http://www.facebook.com" target="_blank" rel="nofollow"  title="Facebook"></a></li>
+                      <li><a href="http://www.twitter.com" target="_blank" rel="nofollow"  title="twitter"></a></li>
+                      <li><a href="http://www.instagram.com" target="_blank" rel="nofollow"  title="instagram"></a></li>
+                  </ul>
+                </div>
+              </div>
+          </div>
+          <div class="copyright">
+              <p>2024 @copyright All Right reserve</p>
+          </div>
+        </div>       
+      </footer>
+      <button class="topbutton"><i class="fas fa-chevron-up" style="font-size:30px"></i></button>
+    
+
+    
+   
+  </body>
+</html>
